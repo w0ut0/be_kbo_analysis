@@ -11,19 +11,21 @@ models:
         description: "Soort activiteit. Zie codetabel."
         data_type: VARCHAR
       - name: NaceVersion
-        description: "Geeft aan of de activiteit is gecodeerd in Nace versie 2003 of Nace versie 2008."
+        description: "Geeft aan of de activiteit is gecodeerd in Nace versie 2003, Nace versie 2008 of Nace versie 2025."
         data_type: BIGINT
         data_tests:
           - accepted_values:
-              values: [2003, 2008]
-              quote: false
+              arguments:
+                values: [2003, 2008, 2025]
+                quote: false
       - name: NaceCode
-        description: "De activiteit van de entiteit of vestigingseenheid, gecodeerd in een Nace code (in de aangegeven versie). Zie codetabel (Nace2003, Nace2008)."
+        description: "De activiteit van de entiteit of vestigingseenheid, gecodeerd in een Nace code (in de aangegeven versie). Zie codetabel (Nace2003, Nace2008, Nace2025)."
         data_type: VARCHAR
         data_tests:
           - relationships:
-              to: ref('code')
-              field: Code
+              arguments:
+                to: ref('code')
+                field: Code
       - name: Classification
         description: "Geeft aan of dit een hoofd-, neven- of hulpactiviteit is. Zie codetabel."
         data_type: VARCHAR
