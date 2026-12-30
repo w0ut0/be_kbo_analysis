@@ -5,3 +5,6 @@ kbo:
       type: duckdb
       path: "{{ env_var('KBO_DUCKDB_PATH', '../kbo.duckdb') }}"
       threads: 4
+      extensions:
+        - name: zipfs
+          repo: community

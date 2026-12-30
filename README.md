@@ -1,13 +1,13 @@
 # Belgian KBO Open Data Analysis
 
-dbt + DuckDB project for loading and analyzing Belgian KBO (*Kruispuntbank van Ondernemingen* / Crossroads Bank for Enterprises) Open Data CSV exports.
+dbt + DuckDB project for loading and analyzing Belgian KBO (*Kruispuntbank van Ondernemingen* / Crossroads Bank for Enterprises) Open Data CSV exports (either extracted CSVs or directly from the `.zip` archive via DuckDB's `zipfs` extension).
 
 ## Project Structure
 
 - `kbo/` — dbt project
   - `models/001_staging/` — Staging models and schema definitions for the KBO Open Data tables (`activity`, `address`, `branch`, `code`, `contact`, `denomination`, `enterprise`, `establishment`, `meta`)
-  - `macros/read_kbo_csv.sql` — Shared macro for reading KBO CSV files from `kbo_files_root_path`
-  - `profiles.yml.example` — Example local DuckDB profile
+  - `macros/read_kbo_csv.sql` — Shared macro for reading KBO CSV files from a directory or `.zip` archive
+  - `profiles.yml.example` — Example local DuckDB profile (configured with the `zipfs` community extension)
 - `requirements.txt` — Python dependencies (`dbt-core`, `dbt-duckdb`)
 
 ## Setup
@@ -24,7 +24,9 @@ dbt + DuckDB project for loading and analyzing Belgian KBO (*Kruispuntbank van O
    cp kbo/profiles.yml.example kbo/profiles.yml
    ```
 
-3. Extract the KBO Open Data CSV files (`activity.csv`, `address.csv`, `branch.csv`, `code.csv`, `contact.csv`, `denomination.csv`, `enterprise.csv`, `establishment.csv`, `meta.csv`) into the repository root, or point `KBO_FILES_ROOT_PATH` to the directory containing them.
+3. Provide the KBO Open Data files either as:
+   - The downloaded `.zip` archive directly (e.g., `KboOpenData_*_Full.zip`), or
+   - Extracted CSV files (`activity.csv`, `address.csv`, `branch.csv`, `code.csv`, `contact.csv`, `denomination.csv`, `enterprise.csv`, `establishment.csv`, `meta.csv`) in the repository root.
 
 ## Usage
 
@@ -32,14 +34,18 @@ Run from the `kbo/` directory:
 
 ```bash
 cd kbo
+
+# Read directly from a KBO .zip archive (zip:// prefix is added automatically)
+KBO_FILES_ROOT_PATH=../KboOpenData_0590_2026_12_30_Full.zip dbt run
+KBO_FILES_ROOT_PATH=../KboOpenData_0590_2026_12_30_Full.zip dbt test
+
+# Or read from extracted CSVs in the repository root (default: '..')
 dbt run
 dbt test
 ```
 
-You can override the CSV directory or DuckDB database path via environment variables or dbt vars:
+You can also override paths via dbt `--vars` or `KBO_DUCKDB_PATH`:
 
 ```bash
-KBO_FILES_ROOT_PATH=/path/to/kbo/csvs dbt run
-# or
-dbt run --vars '{"kbo_files_root_path": "/path/to/kbo/csvs"}'
+dbt run --vars '{"kbo_files_root_path": "/path/to/KboOpenData_Full.zip"}'
 ```
