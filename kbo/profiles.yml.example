@@ -1,0 +1,7 @@
+kbo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('KBO_DUCKDB_PATH', '../kbo.duckdb') }}"
+      threads: 4

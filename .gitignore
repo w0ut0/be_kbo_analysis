@@ -1,5 +1,15 @@
-*.zip.venv
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# DuckDB
 *.duckdb
+*.duckdb.wal
+
+# KBO raw data files
 *.csv
 *.zip
-.venv
+
+# OS
+.DS_Store

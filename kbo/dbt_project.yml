@@ -10,12 +10,12 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
-clean-targets: 
+clean-targets:
   - "target"
   - "dbt_packages"
 
 vars:
-  kbo_files_root_path: "{{ env_var('HOME') }}/projects/be_kbo_analysis"
+  kbo_files_root_path: "{{ env_var('KBO_FILES_ROOT_PATH', '..') }}"
 
 models:
   kbo:
