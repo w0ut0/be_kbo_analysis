@@ -1,1 +1,2 @@
-select * from read_csv('{{ var("kbo_files_root_path") }}/meta.csv')
+select *
+from {{ read_kbo_csv('meta') }}
